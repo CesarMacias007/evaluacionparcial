@@ -1,31 +1,29 @@
 # Evaluación Parcial — Ingeniería Inversa y Reingeniería (`SistemaGestionContable`)
 
-Proyecto Java reconstruido a partir de ingeniería inversa con **JD-GUI** y corregido mediante reingeniería para **Apache NetBeans** (proyecto Maven compatible con Java 8+).
+En este repositorio subí el proyecto Java que reconstruí tras aplicar ingeniería inversa con **JD-GUI** sobre `SistemaGestionContable.jar` y corregí mediante reingeniería para que pueda abrirse, compilarse y ejecutarse directamente desde **Apache NetBeans** (proyecto Maven compatible con Java 8+).
 
-## Contenido del Repositorio
+## Contenido que incluí en el repositorio
 
-- `pom.xml` y `src/main/java/contable/`: Proyecto Java completo listo para abrir, compilar y ejecutar desde **Apache NetBeans** (`File -> Open Project...`).
+- `pom.xml` y `src/main/java/contable/`: Proyecto Java completo listo para abrir, compilar y ejecutar en **Apache NetBeans** (`File -> Open Project...`).
 - `EvaluacionParcial.jar`: Archivo `.jar` compilado y corregido (`Main-Class: contable.Main`).
-- `capturas/`: Las 11 capturas de pantalla obtenidas durante el desarrollo de la evaluación (JD-GUI, resultados erróneos de la aplicación original y resultados validados tras la corrección).
+- `capturas/`: Las 11 capturas de pantalla que obtuve durante el desarrollo de la evaluación (JD-GUI, errores de la aplicación original y validación tras la corrección).
 
-## Errores Identificados y Corregidos
+## Errores que identifiqué y corregí
 
-| # | Clase | Método | Causa del Error | Corrección Realizada |
-|---|-------|--------|-----------------|----------------------|
-| 1 | `contable.Facturacion` | `calcular(double subtotal, double descuento)` | Calculaba el IVA del 15 % sobre `subtotal` en lugar de la base imponible (`subtotal - descuento`). | `double base = subtotal - descuento; return base + base * 0.15D;` |
-| 2 | `contable.Descuentos` | `calcular(double precio, double porcentaje)` | Sumaba (`+`) el porcentaje al precio en vez de restarlo (`-`). | `return precio - precio * porcentaje / 100.0D;` |
-| 3 | `contable.Nomina` | `calcular(double sueldo, double aporte)` | Sumaba (`+`) el aporte personal al sueldo en vez de restarlo (`-`). | `return sueldo - aporte;` |
-| 4 | `contable.Inventario` | `calcular(double stock, double vendidos)` | Sumaba (`+`) las unidades vendidas al stock inicial en vez de restarlas (`-`). | `return stock - vendidos;` |
-| 5 | `contable.Utilidades` | `calcular(double ingresos, double gastos)` | Sumaba (`+`) los gastos a los ingresos en vez de restarlos (`-`). | `return ingresos - gastos;` |
+- **Error 1 (`contable.Facturacion`, método `calcular(double subtotal, double descuento)`, línea 5):** Identifiqué que calculaba el IVA del 15 % sobre `subtotal` en lugar de la base imponible (`subtotal - descuento`). Para corregirlo, calculé primero `double base = subtotal - descuento;` y retorné `base + base * 0.15D;`.
+- **Error 2 (`contable.Descuentos`, método `calcular(double precio, double porcentaje)`, línea 5):** Identifiqué que sumaba (`+`) el porcentaje de descuento al precio en lugar de restarlo (`-`). Lo corregí cambiando la expresión a `return precio - precio * porcentaje / 100.0D;`.
+- **Error 3 (`contable.Nomina`, método `calcular(double sueldo, double aporte)`, línea 5):** Identifiqué que sumaba (`+`) el aporte personal al sueldo en vez de deducirlo. Lo corregí cambiando la expresión a `return sueldo - aporte;`.
+- **Error 4 (`contable.Inventario`, método `calcular(double stock, double vendidos)`, línea 5):** Identifiqué que sumaba (`+`) las unidades vendidas al stock inicial en lugar de restarlas. Lo corregí cambiando la expresión a `return stock - vendidos;`.
+- **Error 5 (`contable.Utilidades`, método `calcular(double ingresos, double gastos)`, línea 5):** Identifiqué que sumaba (`+`) los gastos a los ingresos en lugar de restarlos. Lo corregí cambiando la expresión a `return ingresos - gastos;`.
 
-## Cómo Abrir y Ejecutar en Apache NetBeans
+## Cómo abrir y ejecutar el proyecto en Apache NetBeans
 
 1. Abrir **Apache NetBeans**.
-2. Ir a **File -> Open Project...** y seleccionar la carpeta raíz de este repositorio (`evaluacionparcial`).
-3. Ejecutar **Clean and Build (Shift+F11)** para compilar y empaquetar.
+2. Seleccionar **File -> Open Project...** y elegir la carpeta raíz de este repositorio (`evaluacionparcial`).
+3. Ejecutar **Clean and Build (Shift+F11)** para compilar y empaquetar el proyecto.
 4. Ejecutar **Run (F6)** para iniciar `contable.Main`.
 
-## Ejecución Directa del `.jar` Corregido
+## Ejecución directa del `.jar` corregido
 
 ```bash
 java -jar EvaluacionParcial.jar
