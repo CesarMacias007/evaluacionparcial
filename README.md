@@ -5,7 +5,7 @@ Proyecto Java reconstruido a partir de ingeniería inversa con **JD-GUI** y corr
 ## Contenido del Repositorio
 
 - `pom.xml` y `src/main/java/contable/`: Proyecto Java completo listo para abrir, compilar y ejecutar desde **Apache NetBeans** (`File -> Open Project...`).
-- `jar/EvaluacionParcial-1.0-SNAPSHOT.jar`: Archivo `.jar` compilado y corregido (`Main-Class: contable.Main`).
+- `EvaluacionParcial.jar`: Archivo `.jar` compilado y corregido (`Main-Class: contable.Main`).
 - `capturas/`: Las 11 capturas de pantalla obtenidas durante el desarrollo de la evaluación (JD-GUI, resultados erróneos de la aplicación original y resultados validados tras la corrección).
 
 ## Errores Identificados y Corregidos
@@ -28,5 +28,5 @@ Proyecto Java reconstruido a partir de ingeniería inversa con **JD-GUI** y corr
 ## Ejecución Directa del `.jar` Corregido
 
 ```bash
-java -jar jar/EvaluacionParcial-1.0-SNAPSHOT.jar
+java -jar EvaluacionParcial.jar
 ```
